@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">StomaKompass App-Icon</title>
+  <desc id="desc">Ein offener, schützender Kreis um einen Kompassstern in Blau und Grün – für Orientierung und Unterstützung im Alltag mit Stoma.</desc>
+  <defs>
+    <linearGradient id="bg" x1="72" y1="48" x2="448" y2="472" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2E9C86"/>
+      <stop offset=".55" stop-color="#13766D"/>
+      <stop offset="1" stop-color="#0B4F4A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(174 134) rotate(48) scale(340)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8FE3C8" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#8FE3C8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="warm" x1="256" y1="268" x2="256" y2="386" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD28A"/>
+      <stop offset="1" stop-color="#F0A83E"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#glow)"/>
+  <circle cx="256" cy="256" r="170" fill="none" stroke="#FFFFFF" stroke-opacity=".13" stroke-width="22"/>
+  <path d="M143 300c0-72 50-130 113-130s113 58 113 130" fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round"/>
+  <path d="M143 300c0 38 14 67 39 88" fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round"/>
+  <path d="M369 300c0 38-14 67-39 88" fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round"/>
+  <path d="M256 158c20 30 34 59 34 88 0 16-11 32-34 58-23-26-34-42-34-58 0-29 14-58 34-88Z" fill="#FFFFFF"/>
+  <path d="M256 366c-15-24-26-45-26-66 0-13 8-26 26-44 18 18 26 31 26 44 0 21-11 42-26 66Z" fill="url(#warm)"/>
+  <circle cx="256" cy="284" r="21" fill="#0B4F4A" stroke="#FFFFFF" stroke-width="9"/>
+  <circle cx="256" cy="284" r="5" fill="#FFD28A"/>
+</svg>

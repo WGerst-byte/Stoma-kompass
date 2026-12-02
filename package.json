@@ -1,0 +1,13 @@
+{
+  "name": "stoma-kompass",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mehrsprachige, barrierefreie PWA für Menschen mit Stoma in Österreich",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check assets/js/app.js && node --check sw.js && node -e \"JSON.parse(require('fs').readFileSync('manifest.json','utf8')); console.log('manifest ok')\""
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

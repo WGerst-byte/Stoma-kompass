@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>StomaKompass – Sicher durch den Alltag mit Stoma</title>
+  <meta name="description" content="Verständliche Ratgeber zu Stomapflege, Ernährung, Hautschutz und Alltag in Österreich – auf Deutsch, Englisch, Türkisch und Kroatisch. Offline nutzbar, ohne Anmeldung.">
+  <meta name="theme-color" content="#0B4F4A">
+  <meta name="color-scheme" content="light">
+  <meta name="application-name" content="StomaKompass">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="StomaKompass">
+  <meta property="og:title" content="StomaKompass – Sicher durch den Alltag mit Stoma">
+  <meta property="og:description" content="Pflege, Ernährung, Hautschutz und österreichische Servicenummern – mehrsprachig und offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" id="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <div class="offline-banner" id="offline-banner" role="status" aria-live="polite">
+    <div class="wrap offline-banner__inner">
+      <svg class="icon" aria-hidden="true"><use href="#i-wifi-off"></use></svg>
+      <span id="offline-text">Du bist offline. Die zuletzt geladenen Inhalte bleiben verfügbar.</span>
+    </div>
+  </div>
+  <div class="update-banner" id="update-banner" role="status" aria-live="polite">
+    <div class="wrap update-banner__inner">
+      <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+      <span id="update-text">Eine neue Version ist verfügbar.</span>
+      <button class="btn" id="reload-app" type="button">Jetzt neu laden</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#/start" id="brand-link">
+        <img class="brand-mark" src="assets/icons/icon.svg" width="46" height="46" alt="">
+        <span class="brand-text">
+          <strong>StomaKompass</strong>
+          <span id="brand-tag">Sicher durch den Alltag</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="desktop-nav" aria-label="Hauptnavigation">
+        <ul class="nav-list" id="desktop-links"></ul>
+      </nav>
+
+      <div class="header-actions">
+        <details class="lang-menu" id="lang-menu">
+          <summary id="lang-summary" aria-label="Sprache wählen: Deutsch">
+            <img class="flag" id="lang-flag" src="assets/icons/flag-de.svg" width="24" height="16" alt="">
+            <span class="lang-name" id="lang-current">Deutsch</span>
+            <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </summary>
+          <div class="lang-panel" role="group" aria-labelledby="lang-panel-title">
+            <p class="lang-panel__title" id="lang-panel-title">Sprache wählen</p>
+            <div id="lang-options"></div>
+          </div>
+        </details>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+          <span id="menu-label">Menü</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="filter-strip">
+      <div class="wrap filter-strip__inner">
+        <span class="filter-label" id="filter-label">
+          <svg class="icon" aria-hidden="true"><use href="#i-filter"></use></svg>
+          <span id="filter-label-text">Mein Stoma</span>
+        </span>
+        <div class="segmented" id="filter-buttons" role="group" aria-labelledby="filter-label">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="false">
+            <span class="stoma-dot" aria-hidden="true"></span>
+            <span class="filter-long" data-filter-long="all">Alle Stomaarten</span>
+            <span class="filter-short" data-filter-short="all">Alle</span>
+          </button>
+          <button class="filter-btn" type="button" data-filter="ileo" aria-pressed="false">
+            <span class="stoma-dot" aria-hidden="true"></span>
+            <span class="filter-long" data-filter-long="ileo">Ileostoma</span>
+            <span class="filter-short" data-filter-short="ileo">Ileo</span>
+          </button>
+          <button class="filter-btn" type="button" data-filter="colo" aria-pressed="false">
+            <span class="stoma-dot" aria-hidden="true"></span>
+            <span class="filter-long" data-filter-long="colo">Kolostoma</span>
+            <span class="filter-short" data-filter-short="colo">Colo</span>
+          </button>
+          <button class="filter-btn" type="button" data-filter="uro" aria-pressed="false">
+            <span class="stoma-dot" aria-hidden="true"></span>
+            <span class="filter-long" data-filter-long="uro">Urostoma</span>
+            <span class="filter-short" data-filter-short="uro">Uro</span>
+          </button>
+        </div>
+        <span class="filter-state" id="filter-state" aria-hidden="true"></span>
+        <span class="sr-only" id="filter-status" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="wrap">
+        <nav aria-label="Mobile Hauptnavigation">
+          <div class="mobile-nav__grid" id="mobile-links"></div>
+        </nav>
+        <div class="mobile-nav__extra">
+          <button class="btn btn--secondary btn--small" id="install-menu" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+            <span class="install-label">App installieren</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div id="view" class="wrap"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/icons/icon.svg" width="42" height="42" alt="">
+            <div>
+              <strong>StomaKompass</strong>
+              <span id="footer-tag">Sicher durch den Alltag</span>
+            </div>
+          </div>
+          <p id="footer-disclaimer">Diese App ersetzt keine ärztliche Beratung.</p>
+          <p class="small" id="footer-note"></p>
+        </div>
+        <div>
+          <p class="footer-title" id="footer-nav-title">Navigation</p>
+          <ul class="footer-links" id="footer-links"></ul>
+        </div>
+        <div>
+          <p class="footer-title" id="footer-service-title">Service</p>
+          <ul class="footer-links">
+            <li><a href="#/sources" id="footer-sources">Quellen &amp; Transparenz</a></li>
+            <li><a href="#/sources" id="footer-access">Barrierefreiheit</a></li>
+            <li><a href="#/sources" id="footer-privacy">Datenschutz</a></li>
+            <li><a href="#/emergency" id="footer-emergency">Notfall-Check</a></li>
+            <li>
+              <button class="btn btn--ghost btn--small footer-install" id="install-footer" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+                <span class="install-label">App installieren</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span id="footer-version">Version 1.0 · Dezember 2026</span>
+        <div class="footer-meta">
+          <span class="footer-badge"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg><span id="footer-privacy-note">Keine Cookies · kein Tracking</span></span>
+          <span class="footer-badge"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span id="footer-access-note">WCAG 2.1 AA angestrebt</span></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a class="emergency-fab" href="#/emergency" id="emergency-fab">
+    <svg class="icon" aria-hidden="true"><use href="#i-emergency"></use></svg>
+    <span id="fab-label">Notfall</span>
+  </a>
+
+  <div id="print-root" class="print-root" aria-hidden="true"></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="install-dialog" id="install-dialog" aria-labelledby="install-title">
+    <div class="dialog-head">
+      <h2 id="install-title">StomaKompass installieren</h2>
+      <button class="icon-btn" id="install-close" type="button" aria-label="Schließen">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+    <div class="dialog-body" id="install-body"></div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript-note">
+      StomaKompass benötigt JavaScript, um die mehrsprachigen Inhalte und den Stoma-Filter anzuzeigen.
+    </div>
+  </noscript>
+
+  <!-- SVG icon sprite -->
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.8 12 3.5l8.5 7.3"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/></symbol>
+    <symbol id="i-care" viewBox="0 0 24 24"><path d="M20.8 8.6c0 4.5-8.8 10.1-8.8 10.1S3.2 13.1 3.2 8.6A4.3 4.3 0 0 1 12 7.1a4.3 4.3 0 0 1 8.8 1.5Z"/><path d="M7.8 12h2.4l1.3-2.5 1.7 4.6 1.3-2.1h1.7"/></symbol>
+    <symbol id="i-nutrition" viewBox="0 0 24 24"><path d="M12 8.2c-3.8-2.8-8.1.2-7.2 4.2.9 4.2 4.1 8.1 7.2 8.1s6.3-3.9 7.2-8.1c.9-4-3.4-7-7.2-4.2Z"/><path d="M12 8.2c0-2.4 1.3-4.2 3.7-5.2.2 2.4-1 4.6-3.7 5.2Z"/></symbol>
+    <symbol id="i-skin" viewBox="0 0 24 24"><path d="M12 3.2 20 6v5.4c0 4.6-3.2 7.8-8 9.4-4.8-1.6-8-4.8-8-9.4V6Z"/><path d="m8.5 12 2.3 2.3 4.7-5"/></symbol>
+    <symbol id="i-daily" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.8 8.2-2.1 5.5-5.5 2.1 2.1-5.5Z"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-emergency" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v9M7.5 12h9"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7.2 3.8h3l1.3 4.2-2 1.5a14.5 14.5 0 0 0 5 5l1.5-2 4.2 1.3v3a2 2 0 0 1-2.2 2A17.8 17.8 0 0 1 5.2 6a2 2 0 0 1 2-2.2Z"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3.8h10V8"/><path d="M7 17H4.5V9.5h15V17H17"/><path d="M7 14h10v6H7z"/><circle cx="17.5" cy="12" r=".7" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 16.5v3h15v-3"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3.5 21 20H3Z"/><path d="M12 9v5M12 17.2v.1"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.1"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="m3 3 18 18"/><path d="M8.5 15.5a5 5 0 0 1 7 0M5 12a10 10 0 0 1 4-2.4M15 9.6a10 10 0 0 1 4 2.4M2.5 8.5a15 15 0 0 1 4-2.4M17.5 6.1a15 15 0 0 1 4 2.4"/><circle cx="12" cy="19" r=".8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2.3 6.5"/><path d="M4 4.5V10h5.5"/></symbol>
+    <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 3.2s6.5 7.2 6.5 11.2a6.5 6.5 0 0 1-13 0C5.5 10.4 12 3.2 12 3.2Z"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4C10 4 4 8.5 4 15a5 5 0 0 0 5 5c6.5 0 11-6 11-16Z"/><path d="M4 20c2.5-5 6.5-8.5 12-11"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 5.5v15M8 7h8M8 10.5h6"/></symbol>
+    <symbol id="i-suitcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4.5h8V7M3 12h18M10 12v2h4v-2"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.2-5 4 10 2.3-5H21"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12h18"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 8.6c0 4.5-8.8 10.1-8.8 10.1S3.2 13.1 3.2 8.6A4.3 4.3 0 0 1 12 7.1a4.3 4.3 0 0 1 8.8 1.5Z"/></symbol>
+    <symbol id="i-shirt" viewBox="0 0 24 24"><path d="m8 4-5 3 2 4 3-1.2V20h8V9.8L19 11l2-4-5-3a4 4 0 0 1-8 0Z"/></symbol>
+    <symbol id="i-euro" viewBox="0 0 24 24"><path d="M17.5 5.5A7 7 0 0 0 7 11.8 7 7 0 0 0 17.5 18"/><path d="M4 10h9M4 14h9"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v5h4M9 12h6M9 15.5h6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M17 14.5a5.5 5.5 0 0 1 3.5 5.5"/></symbol>
+    <symbol id="i-accessibility" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.7"/><path d="M4.5 8h15M12 8v5M12 13l-4 7M12 13l4 7"/></symbol>
+    <symbol id="i-ileo" viewBox="0 0 24 24"><path d="M4.5 8.5c3.2 0 3.2 7 6.4 7s3.2-7 6.4-7 3.2 7 2.2 7"/><path d="M4.5 15.5h1"/><circle cx="17.5" cy="7" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-colo" viewBox="0 0 24 24"><path d="M7 4.5h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Z"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/><circle cx="17" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-uro" viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11Z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 4.5-3.2 7.7-8 9.3-4.8-1.6-8-4.8-8-9.3V6Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3.5 5.5h17l-6.7 7.6v5.4l-3.6 2v-7.4Z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c2.6 2.5 4 5.5 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.5-4-9s1.4-6.5 4-9Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  </svg>
+
+  <script src="assets/js/data/de.js"></script>
+  <script src="assets/js/data/en.js"></script>
+  <script src="assets/js/data/tr.js"></script>
+  <script src="assets/js/data/hr.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
